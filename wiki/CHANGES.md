@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-28
+
+- [2.8.0] Update on default layouts
+
 ## 2026-11-12
 
 - [2.7.3] Bug fix in `waibu-mpa.waibu-admin@after-build-locals.js`
