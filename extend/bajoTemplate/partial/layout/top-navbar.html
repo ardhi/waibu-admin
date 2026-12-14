@@ -1,0 +1,29 @@
+<c:div class="top-navbar" data-mdb-theme="light" display="type:block type:none-md" dim="width:100" padding="start:3">
+  <c:navbar expandable shadow="none" data-bs-theme="dark">
+    <c:app-launcher-trigger class="navbar-brand" img-src="waibuMpa:/logo/main?type=light" img-dim-height="49" x-data @click="wbs.appLauncher()" />
+    <c:nav tag="ul" display="type:none-md" <%= _meta.darkMode ? '' : 'data-mdb-theme="light"' %>>
+      <% for (const item of sidebar.slice(0, -1)) { %>
+        <% let parts = (item.html ?? '').split('\n') %>
+        <% parts = parts.slice(2) %>
+        <% if (item.html) { %>
+        <c:nav-item content="<%= item.title ?? '' %>" dropdown-menu-dir="end" dropdown-auto-close="outside">
+          <%= parts.join('\n') %>
+        </c:nav-item>
+        <% } else { %>
+        <c:nav-item content="<%= item.title ?? '' %>" href="<%= item.href %>" />
+        <% } %>
+      <% } %>
+      <c:sumba-nav-dropdown-user title dropdown-menu-dir="end" />
+    </c:nav>
+    <c:nav tag="ul" dim="width:100" flex="justify-content:end" <%= _meta.darkMode ? '' : 'data-mdb-theme="light"' %>>
+      <c:div flex="justify-content:start">
+        <% if (_hasPlugin('sumbaGeofence')) { %>
+        <c:geofence-nav-dropdown-alert dropdown-menu-dir="end" margin="end:3" />
+        <% } %>
+        <c:nav-dropdown-darkmode dropdown-menu-dir="end" margin="end:3" />
+        <c:nav-dropdown-language dropdown-menu-dir="end" margin="end:3" />
+        <c:nav-toggle-fullscreen />
+      </c:div>
+    </c:nav>
+  </c:navbar>
+</c:div>

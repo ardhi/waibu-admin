@@ -5,7 +5,7 @@ async function afterBuildLocals (locals, req, opts) {
   const { getPluginTitle } = this.app.waibuMpa
   const { get, isString, last, camelCase, cloneDeep, isFunction } = this.app.lib._
   const items = []
-  items.push({ icon: 'speedometer', href: routePath('waibuAdmin:/dashboard') })
+  items.push({ icon: 'speedometer', href: routePath('waibuAdmin:/dashboard'), title: req.t('Dashboard') })
   // scan subroutes
   const route = {}
   for (const r of this.app.waibu.routes) {
