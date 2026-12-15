@@ -30,7 +30,7 @@ async function factory (pkgName) {
 
     buildAccordionMenu = (menu, locals, req) => {
       const { routePath } = this.app.waibu
-      const dropdown = ['<div><c:accordion no-border text="nowrap" style="margin-top:-5px;margin-bottom:-5px;">']
+      const dropdown = ['<div><c:accordion no-border text="nowrap" border="side:top">']
       const items = []
       items.push('<c:list type="group" no-border hover>')
       let hasActive = false

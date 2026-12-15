@@ -32,7 +32,8 @@ async function afterBuildLocals (locals, req, opts) {
         else menu = cloneDeep(menuHandler)
         await runHook(`${r.config.subRoute}:afterAdminMenu`, menu, locals, req)
         const all = []
-        for (const m of menu) {
+        for (const idx in menu) {
+          const m = menu[idx]
           if (m.children) {
             m.children = m.children.filter(c => {
               const route = findRoute(c.href)
@@ -43,14 +44,15 @@ async function afterBuildLocals (locals, req, opts) {
             })
             if (m.children.length === 0) continue
             const item = this.buildAccordionMenu(m, locals, req)
-            if (all.length > 0) all.push('<c:dropdown-item divider />')
+            // if (all.length > 0) all.push('<c:dropdown-item divider />')
             all.push(item)
           } else {
             const route = findRoute(m.href)
             if (!route) continue
             if (get(route, 'config.xSite') && !get(req, 'user.isXSiteAdmin')) continue
             if (!get(req, 'user.isAdmin')) continue
-            if (m.title === '-') all.push('<c:dropdown-item divider />')
+            if (idx === '0') all.push('<c:dropdown-item divider />')
+            if (m.title === '-') all.push('<c:dropdown-item divider margin="all:0" padding="all:0" />')
             else {
               const href = routePath(m.href, { params: m.params })
               all.push(`<c:dropdown-item href="${href}" t:content="${m.title}"/>`)
@@ -64,8 +66,8 @@ async function afterBuildLocals (locals, req, opts) {
             ns: r.config.subRoute,
             ohref: routePath(`${this.ns}:/${prefix}`),
             html: [
-              `<c:dropdown-item header t:content="${getPluginTitle(r.config.subRoute, req)}" />`,
-              '<c:dropdown-item divider />'
+              `<c:dropdown-item header t:content="${getPluginTitle(r.config.subRoute, req)}" />`
+              // '<c:dropdown-item divider />'
             ]
           }
           route[r.config.subRoute]['dropdown-auto-close'] = 'outside'
