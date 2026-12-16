@@ -1,4 +1,4 @@
-<c:div class="top-navbar" display="type:block type:none-md" dim="width:100" padding="x:3">
+<c:div <%= _meta.darkMode ? '' : 'class="top-navbar"' %> display="type:block type:none-md" dim="width:100" padding="x:3">
   <c:navbar expandable shadow="none">
     <c:app-launcher-trigger class="navbar-brand" img-src="waibuMpa:/logo/main?type=light" img-dim-height="49" x-data @click="wbs.appLauncher()" />
     <c:nav tag="ul" display="type:none-md">
