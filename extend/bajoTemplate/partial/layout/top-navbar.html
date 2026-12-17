@@ -1,6 +1,12 @@
 <c:div <%= _meta.darkMode ? '' : 'class="top-navbar"' %> display="type:block type:none-md" dim="width:100" padding="x:3">
   <c:navbar expandable shadow="none">
-    <c:app-launcher-trigger class="navbar-brand" img-src="waibuMpa:/logo/main?type=light" img-dim-height="49" x-data @click="wbs.appLauncher()" />
+    <c:div class="navbar-brand">
+      <c:div flex="justify-content:start align-items:center">
+        <c:app-launcher-trigger class="navbar-brand" img-src="waibuMpa:/logo/main?type=light" img-dim-height="49" x-data @click="wbs.appLauncher()" />
+        <c:heading type="5" text="color:danger" t:content="adminArea" margin="end:2"/>
+        <c:heading type="5" t:content="<%= page.fullTitle %>" />
+      </c:div>
+    </c:div>
     <c:nav tag="ul" display="type:none-md">
       <% for (const item of sidebar.slice(0, -1)) { %>
         <% let parts = (item.html ?? '').split('\n') %>
