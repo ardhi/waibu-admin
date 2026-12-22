@@ -5,6 +5,7 @@ async function afterBuildLocals (locals, req, opts) {
   const { getPluginTitle } = this.app.waibuMpa
   const { get, isString, last, camelCase, cloneDeep, isFunction } = this.app.lib._
   const items = []
+  const urlPath = req.url.split('?')[0].split('#')[0]
   items.push({ icon: 'speedometer', href: routePath('waibuAdmin:/dashboard'), title: req.t('Dashboard') })
   // scan subroutes
   const route = {}
@@ -55,7 +56,9 @@ async function afterBuildLocals (locals, req, opts) {
             if (m.title === '-') all.push('<c:dropdown-item divider margin="all:0" padding="all:0" />')
             else {
               const href = routePath(m.href, { params: m.params })
-              all.push(`<c:dropdown-item href="${href}" t:content="${m.title}"/>`)
+              let active = urlPath === href
+              if (!active) active = m.href.includes('/:action') && urlPath.startsWith(href.split('/').slice(0, -1).join('/') + '/')
+              all.push(`<c:dropdown-item href="${href}" t:content="${m.title}" ${active ? 'active' : ''}/>`)
             }
           }
         }
@@ -76,7 +79,7 @@ async function afterBuildLocals (locals, req, opts) {
       }
     }
     if (!menuHandler && route[r.config.subRoute]) {
-      const active = req.url.startsWith(url)
+      const active = urlPath.startsWith(url.split('?')[0].split('#')[0])
       route[r.config.subRoute].html.push(`<c:dropdown-item href="${url}" t:content="${title}" ${active ? 'active' : ''}/>`)
     }
   }

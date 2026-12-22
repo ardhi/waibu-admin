@@ -36,8 +36,10 @@ async function factory (pkgName) {
       let hasActive = false
       for (const child of menu.children) {
         if (child.title === '-') continue
-        child.href = routePath(child.href, { params: child.params })
-        const active = locals._meta.url === child.href
+        const href = routePath(child.href, { params: child.params })
+        let active = locals._meta.url === href
+        if (!active) active = child.href.includes('/:action') && locals._meta.url.startsWith(href.split('/').slice(0, -1).join('/') + '/')
+        child.href = href
         if (active) hasActive = true
         items.push(`<c:list-item href="${child.href}" t:content="${child.title}" ${active ? 'active' : ''} />`)
       }
